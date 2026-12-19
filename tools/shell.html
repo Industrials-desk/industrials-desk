@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="__ICON__">
+<script>
+try { var t = localStorage.getItem('desk.theme'); if (t) { t = JSON.parse(t); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } } catch (e) {}
+</script>
+__FONTS__
+<style id="lock-style">
+:root { --bg: #F3F3F1; --panel: #FFFFFF; --ink: #101820; --ink-2: #46515C; --ink-3: #63707C; --line: rgba(16, 24, 32, .16); --bad: #B3261E; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0C0F13; --panel: #171B20; --ink: #EEF1F4; --ink-2: #B3BBC3; --ink-3: #939CA5; --line: rgba(230, 240, 255, .18); --bad: #EB6263; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0C0F13; --panel: #171B20; --ink: #EEF1F4; --ink-2: #B3BBC3; --ink-3: #939CA5; --line: rgba(230, 240, 255, .18); --bad: #EB6263; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink); font: 400 16px/1.5 'Archivo', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+.mono { font-family: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+.lock { width: min(460px, 100%); }
+.lock-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+.lock-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-stretch: 114%; font-size: 15px; }
+.lock-brand svg { width: 26px; height: 26px; flex: none; }
+.lock-eyebrow { margin: 26px 0 0; font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.lock h1 { margin: 6px 0 8px; font-size: 27px; font-weight: 700; font-stretch: 114%; line-height: 1.15; letter-spacing: -.01em; }
+.lock-lead { margin: 0 0 20px; font-size: 15px; color: var(--ink-2); }
+.lock label { display: block; margin-bottom: 7px; font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.lock-row { display: flex; gap: 8px; }
+.lock input { flex: 1; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.2; }
+.lock button { flex: none; padding: 12px 18px; border: 1px solid var(--ink); border-radius: 12px; background: var(--ink); color: var(--bg); font: 600 14px/1.2 'Archivo', 'Helvetica Neue', Arial, sans-serif; cursor: pointer; }
+.lock button[disabled] { opacity: .55; cursor: default; }
+.lock input:focus-visible, .lock button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.lock-msg { min-height: 1.5em; margin: 12px 0 0; font-size: 14px; color: var(--bad); }
+.lock-fine { margin: 16px 6px 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); }
+.lock-busy { font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+@media (max-width: 420px) { .lock-card { padding: 22px; } .lock-row { flex-direction: column; } }
+</style>
+</head>
+<body>
+<p class="lock-busy mono" id="lock-busy" role="status">Opening</p>
+<main class="lock" id="lock" hidden>
+  <div class="lock-card">
+    <div class="lock-brand">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 17.5 L11 12.5 L14.5 15 L19 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="8.5" r="2.6" fill="#FFC72C" stroke="currentColor" stroke-width="1.2"/></svg>
+      <span>Industrials desk</span>
+    </div>
+    <p class="lock-eyebrow mono">Private page</p>
+    <h1>This page is locked</h1>
+    <p class="lock-lead">Open it with your invite link. If you have the link or the access code copied, you can also paste it here.</p>
+    <form id="lock-form" novalidate>
+      <label class="mono" for="lock-in">Invite link or access code</label>
+      <div class="lock-row">
+        <input class="mono" id="lock-in" name="access" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="lock-msg">
+        <button type="submit" id="lock-go">Unlock</button>
+      </div>
+      <p class="lock-msg" id="lock-msg" role="alert"></p>
+    </form>
+  </div>
+  <p class="lock-fine">Personal study page. Not an official page of any school, fund or company. Access is saved in this browser only.</p>
+</main>
+<noscript><p>This page needs JavaScript to open.</p></noscript>
+<script>
+// Opens the page. The content sits beside this file as desk.bin, encrypted (AES-256-GCM). The key is never in
+// this repository: it arrives in the invite link after the # sign, which browsers do not send to any server,
+// is saved in this browser, and is then removed from the address.
+(() => {
+  'use strict';
+  const BIN = 'desk.bin?v=__BUILD__';
+  const SLOT = 'desklock.key';
+  const $ = id => document.getElementById(id);
+  const saved = () => { try { return localStorage.getItem(SLOT) || ''; } catch (e) { return ''; } };
+  const save = k => { try { localStorage.setItem(SLOT, k); } catch (e) { /* opens this once; the link is needed again next time */ } };
+  const forget = () => { try { localStorage.removeItem(SLOT); } catch (e) { /* nothing saved */ } };
+  // An invite link or a bare code: either way the key is 43 characters of letters, digits, - and _.
+  const pick = text => {
+    const s = String(text || '').trim();
+    const m = s.match(/#k=([A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])/);
+    return m ? m[1] : /^[A-Za-z0-9_-]{43}$/.test(s) ? s : '';
+  };
+  const bytes = k => {
+    const bin = atob(k.replace(/-/g, '+').replace(/_/g, '/') + '=');
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  };
+  const fail = why => Object.assign(new Error(why), { why });
+
+  async function unlock(k) {
+    if (!(window.crypto && crypto.subtle)) throw fail('old');
+    let res;
+    try { res = await fetch(BIN); } catch (e) { throw fail('net'); }
+    if (!res.ok) throw fail('net');
+    const buf = new Uint8Array(await res.arrayBuffer());
+    if (buf.length < 34 || String.fromCharCode(buf[0], buf[1], buf[2], buf[3]) !== 'DSK1') throw fail('net');
+    let plain;
+    try {
+      const key = await crypto.subtle.importKey('raw', bytes(k), 'AES-GCM', false, ['decrypt']);
+      plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(5, 17), additionalData: buf.subarray(0, 5) }, key, buf.subarray(17));
+    } catch (e) { throw fail('key'); }
+    if (buf[4] & 1) {
+      if (typeof DecompressionStream !== 'function') throw fail('old');
+      plain = await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    }
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  // Puts the real page in place: its styles, its markup, then its scripts in order.
+  function boot(p) {
+    const style = document.createElement('style');
+    style.textContent = p.css;
+    document.head.appendChild(style);
+    const own = $('lock-style'); if (own) own.remove();
+    for (const [name, value] of Object.entries(p.bodyAttrs || {})) document.body.setAttribute(name, value);
+    document.body.innerHTML = p.html;
+    if (p.title) document.title = p.title;
+    for (const src of p.scripts) { const s = document.createElement('script'); s.textContent = src; document.body.appendChild(s); }
+    relock();
+  }
+
+  // A way back out, for a shared computer: forget the saved access in this browser.
+  function relock() {
+    const foot = document.querySelector('footer .wrap');
+    if (!foot) return;
+    const REST = 'Lock this browser', NOTE = ' Removes the saved access from this browser. Your invite link opens the page again.';
+    const p = document.createElement('p'), b = document.createElement('button'), note = document.createElement('span');
+    b.type = 'button'; b.id = 'relock'; b.textContent = REST;
+    b.style.cssText = 'font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;';
+    note.textContent = NOTE;
+    let armed = 0;
+    b.addEventListener('click', () => {
+      if (armed) { forget(); location.reload(); return; }
+      b.textContent = 'Lock now'; note.textContent = ' Press again to lock. Leave it alone to stay signed in.';
+      armed = setTimeout(() => { armed = 0; b.textContent = REST; note.textContent = NOTE; }, 8000);
+    });
+    p.append(b, note);
+    foot.appendChild(p);
+  }
+
+  const TEXT = {
+    link: 'That invite link does not open this page. Check that the whole link was copied.',
+    typed: 'That does not open this page. Check that the whole link or code was pasted.',
+    saved: 'The access saved in this browser no longer opens the page. Use your invite link again.',
+    shape: 'That does not look like an invite link or an access code.',
+    net: 'The page could not be loaded. Check the connection, then try again.',
+    old: 'This browser cannot open the page. Use a current version of Chrome, Edge, Safari or Firefox.',
+  };
+  function showLock(msg) {
+    $('lock-busy').hidden = true;
+    $('lock').hidden = false;
+    $('lock-go').disabled = false;
+    $('lock-msg').textContent = msg || '';
+    if (!msg) $('lock-in').focus();
+  }
+  // One attempt at a time, and the page is put in place only once.
+  let busy = false, opened = false;
+  async function open(k, from) {
+    if (busy || opened) return;
+    busy = true;
+    $('lock-go').disabled = true;
+    if ($('lock').hidden) $('lock-busy').hidden = false;
+    let page;
+    try { page = await unlock(k); }
+    catch (e) {
+      busy = false;
+      // A bad link in a browser that already has working access: open with what is saved.
+      if (e.why === 'key' && from === 'link' && saved() && saved() !== k) return open(saved(), 'saved');
+      showLock(e.why === 'key' ? TEXT[from] : TEXT[e.why] || TEXT.net); return;
+    }
+    if (from !== 'saved') save(k);
+    opened = true; busy = false;
+    boot(page);
+  }
+
+  $('lock-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const k = pick($('lock-in').value);
+    if (!k) { showLock(TEXT.shape); return; }
+    $('lock-msg').textContent = '';
+    open(k, 'typed');
+  });
+
+  // The invite link can arrive with the first load, or be pasted into the address bar of a tab that is already
+  // on this page. The second case changes only the part after the #, so the browser does not load the page again.
+  function fromAddress() {
+    if (location.hash.indexOf('#k=') !== 0) return false;
+    const k = pick(location.hash);
+    // Take the key out of the address at once, so it is not left in the bar or copied along with it.
+    try { history.replaceState(null, '', location.pathname + location.search + '#home'); } catch (e) { location.hash = '#home'; }
+    if (opened) return true;
+    if (k) open(k, 'link'); else if (saved()) open(saved(), 'saved'); else showLock(TEXT.link);
+    return true;
+  }
+  window.addEventListener('hashchange', fromAddress);
+  if (!fromAddress()) { if (saved()) open(saved(), 'saved'); else showLock(''); }
+})();
+</script>
+</body>
+</html>
